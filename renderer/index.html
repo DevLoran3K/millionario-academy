@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+<title>Millionário Academy — por Mr Loran3k</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/v2.css">
+</head>
+<body>
+
+<!-- ===== CANVAS DE PARTÍCULAS (temas) ===== -->
+<canvas id="particles"></canvas>
+
+<!-- ===== BARRA DE TÍTULO CUSTOM ===== -->
+<div id="titlebar">
+  <div class="tb-left">
+    <img src="assets/icon.png" class="tb-logo" alt="Millionário Academy">
+    <span class="tb-title">Millionário Academy</span>
+    <span class="tb-credit">por Mr Loran3k</span>
+  </div>
+  <div class="tb-right">
+    <button id="btn-music" class="tb-btn" title="Música">♪</button>
+    <button id="btn-min" class="tb-btn" title="Minimizar">—</button>
+    <button id="btn-max" class="tb-btn" title="Maximizar">▢</button>
+    <button id="btn-close" class="tb-btn tb-close" title="Fechar">✕</button>
+  </div>
+</div>
+
+<!-- ===== LAYOUT ===== -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="nav-scroll">
+      <div class="nav-item active" data-view="dashboard"><span class="nav-ico">◈</span> Dashboard</div>
+      <div class="nav-item" data-view="courses"><span class="nav-ico">📚</span> Cursos</div>
+      <div class="nav-item" data-view="library"><span class="nav-ico">📜</span> Biblioteca</div>
+      <div class="nav-item" data-view="exams"><span class="nav-ico">📝</span> Provas</div>
+      <div class="nav-item" data-view="exercises"><span class="nav-ico">⚔</span> Exercícios</div>
+      <div class="nav-item" data-view="algorithms"><span class="nav-ico">🧮</span> Algoritmos</div>
+      <div class="nav-item" data-view="motivation"><span class="nav-ico">🔥</span> Motivação</div>
+      <div class="nav-item" data-view="fitness"><span class="nav-ico">💪</span> Treinos</div>
+      <div class="nav-item" data-view="tools"><span class="nav-ico">🛠</span> Ferramentas</div>
+      <div class="nav-item" data-view="themes"><span class="nav-ico">🎨</span> Temas</div>
+      <div class="nav-item" data-view="tutor"><span class="nav-ico">🤖</span> Tutor IA</div>
+      <div class="nav-item" data-view="settings"><span class="nav-ico">⚙</span> Configurações</div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="xp-bar-wrap">
+        <div class="xp-bar"><div id="xp-fill"></div></div>
+        <div class="xp-text"><span id="xp-level">Nv 1</span> · <span id="xp-pct">0%</span></div>
+      </div>
+      <div class="streak">🔥 <span id="streak-count">0</span> dias</div>
+      <div class="creator-badge" title="Criador do Millionário Academy">
+        <span class="creator-crown">👑</span>
+        <span>Criado por <strong>Mr Loran3k</strong></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main id="content">
+    <div id="reading-progress"><div id="reading-fill"></div></div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="view-dashboard" class="view active">
+      <h1 class="view-title">Seu Progresso</h1>
+      <p class="view-sub">Rumo ao milhão começa aqui. <span class="creator-chip">👑 Criado por <strong>Mr Loran3k</strong></span></p>
+
+      <div class="daily-quote" id="daily-quote">
+        <div class="dq-text" id="dq-text"></div>
+        <div class="dq-author" id="dq-author"></div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-xp">0</div>
+          <div class="stat-label">XP Total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-lessons">0</div>
+          <div class="stat-label">Lições concluídas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-exercises">0</div>
+          <div class="stat-label">Exercícios resolvidos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-exams">0</div>
+          <div class="stat-label">Provas aprovadas</div>
+        </div>
+      </div>
+
+      <div class="dash-highlights">
+        <button class="dash-highlight" data-goto-view="library" data-goto-tab="docs">
+          <span class="dh-ico">📜</span>
+          <span class="dh-txt"><strong>Biblioteca de Documentos</strong><small>Constituição, LGPD, LAI, normas ISO/NIST, RFC 5322, Termux Wiki e materiais do FBI comentados</small></span>
+          <span class="dh-arrow">→</span>
+        </button>
+        <button class="dash-highlight" data-goto-view="library" data-goto-tab="tutorials">
+          <span class="dh-ico">🎓</span>
+          <span class="dh-txt"><strong>Tutoriais práticos</strong><small>Termux, OSINT, Canva, Photoshop, Excel, Power BI, CapCut, OBS, VS Code, perícia…</small></span>
+          <span class="dh-arrow">→</span>
+        </button>
+        <button class="dash-highlight" data-goto-view="tutor" data-goto-tab="">
+          <span class="dh-ico">🤖</span>
+          <span class="dh-txt"><strong>Tutor IA real</strong><small>Conecte sua chave (OpenAI, Groq, Gemini, OpenRouter ou Ollama) e estude com IA</small></span>
+          <span class="dh-arrow">→</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">Cursos em destaque</h2>
+      <div id="dashboard-courses" class="course-grid"></div>
+
+      <h2 class="section-title">Meta diária</h2>
+      <div class="daily-goal">
+        <div class="goal-text"><span id="goal-progress">0</span> / <span id="goal-target">3</span> lições hoje</div>
+        <div class="goal-bar"><div id="goal-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== CURSOS ===== -->
+    <section id="view-courses" class="view">
+      <h1 class="view-title">Cursos</h1>
+      <p class="view-sub">695 cursos do básico ao sênior — 72 matérias de Harvard (Math 55a, Cálculo Multivariável, Física, Química, Ciências da Vida, Astronomia, Teoria da Computação, Governo, Filosofia, Psicologia e História da Ciência), videoaulas em todos os cursos, matemática pura sem código, programação, Medicina, Kali Linux, Termux, OSINT, servidores, criação de ferramentas, FBI &amp; investigação, idiomas, tecnologia, vida e negócios.</p>
+
+      <div class="courses-toolbar">
+        <input id="course-search" type="text" placeholder="🔍 Buscar curso..." class="search-input">
+      </div>
+      <div id="course-filters" class="filter-chips"></div>
+      <div id="courses-grid" class="course-grid"></div>
+    </section>
+
+    <!-- ===== DETALHE DO CURSO ===== -->
+    <section id="view-course-detail" class="view">
+      <button class="back-btn" data-back>← Voltar</button>
+      <h1 class="view-title" id="detail-title"></h1>
+      <p class="view-sub" id="detail-desc"></p>
+      <div id="detail-plan" class="detail-plan"></div>
+      <div class="detail-actions" id="detail-actions"></div>
+      <div id="detail-extras"></div>
+      <div id="lessons-list" class="lessons-list"></div>
+    </section>
+
+    <!-- ===== LIÇÃO ===== -->
+    <section id="view-lesson" class="view">
+      <button class="back-btn" data-back>← Voltar</button>
+      <div class="lesson-header">
+        <h1 class="view-title" id="lesson-title"></h1>
+        <span class="lesson-badge" id="lesson-course"></span>
+        <button id="btn-lesson-ai" class="btn-secondary lesson-ai-btn" title="Perguntar ao Tutor IA sobre esta aula">🤖 Tutor IA</button>
+      </div>
+      <div id="lesson-content" class="lesson-content"></div>
+      <div class="lesson-footer">
+        <button id="btn-complete" class="btn-primary">✓ Concluir lição (+50 XP)</button>
+      </div>
+    </section>
+
+    <!-- ===== BIBLIOTECA ===== -->
+    <section id="view-library" class="view">
+      <h1 class="view-title">📜 Biblioteca</h1>
+      <p class="view-sub">Documentos oficiais comentados e tutoriais práticos interativos — leis, LAI, LGPD, RFC 5322, Termux Wiki, normas de saúde, segurança e infraestrutura, materiais do FBI e ferramentas reais (Termux, OSINT, Kali, servidores, Medicina, IA) com mockups passo a passo.</p>
+      <div class="lib-tabs" id="lib-tabs">
+        <button class="lib-tab active" data-lib-tab="docs">📜 Documentos oficiais <span id="lib-docs-count" class="lib-tab-count">0</span></button>
+        <button class="lib-tab" data-lib-tab="tutorials">🎓 Tutoriais práticos <span id="lib-tut-count" class="lib-tab-count">0</span></button>
+      </div>
+      <div class="lib-toolbar">
+        <input id="lib-search" type="text" class="search-input" placeholder="🔍 Buscar na biblioteca...">
+        <span id="lib-count" class="lib-count"></span>
+      </div>
+      <div id="lib-filters" class="filter-chips"></div>
+      <div id="lib-grid" class="lib-grid"></div>
+      <p class="lib-disclaimer">ℹ️ As fichas são resumos comentados para estudo. Consulte sempre o texto oficial (links na ficha) e, para casos concretos, um profissional habilitado.</p>
+    </section>
+
+    <!-- ===== DOCUMENTO OFICIAL ===== -->
+    <section id="view-doc" class="view">
+      <button class="back-btn" data-back>← Voltar à Biblioteca</button>
+      <div id="doc-body" class="doc-body"></div>
+    </section>
+
+    <!-- ===== TUTORIAL ===== -->
+    <section id="view-tutorial" class="view">
+      <button class="back-btn" data-back>← Voltar à Biblioteca</button>
+      <div id="tutorial-body" class="tutorial-body"></div>
+    </section>
+
+    <!-- ===== PROVAS ===== -->
+    <section id="view-exams" class="view">
+      <h1 class="view-title">Provas</h1>
+      <p class="view-sub">Avalie seus conhecimentos. Aprovação: 70%. XP proporcional à nota.</p>
+      <div id="exams-list" class="lessons-list"></div>
+    </section>
+
+    <!-- ===== EXERCÍCIOS ===== -->
+    <section id="view-exercises" class="view">
+      <h1 class="view-title">Exercícios</h1>
+      <p class="view-sub">Pratique como na faculdade. Resolva e ganhe XP.</p>
+      <div id="exercises-list" class="lessons-list"></div>
+    </section>
+
+    <!-- ===== ALGORITMOS ===== -->
+    <section id="view-algorithms" class="view">
+      <h1 class="view-title">Algoritmos</h1>
+      <p class="view-sub">Estruturas de dados e complexidade — a base de tudo.</p>
+      <div id="algorithms-list" class="lessons-list"></div>
+    </section>
+
+    <!-- ===== MOTIVAÇÃO ===== -->
+    <section id="view-motivation" class="view">
+      <h1 class="view-title">Motivação</h1>
+      <p class="view-sub">Combine sua mente. Frase nova todo dia.</p>
+      <div class="daily-quote big" id="motd-quote">
+        <div class="dq-text" id="motd-text"></div>
+        <div class="dq-author" id="motd-author"></div>
+      </div>
+      <div id="motivation-filters" class="filter-chips"></div>
+      <div id="quotes-grid" class="quotes-grid"></div>
+    </section>
+
+    <!-- ===== TREINOS ===== -->
+    <section id="view-fitness" class="view">
+      <h1 class="view-title">Treinos em Casa</h1>
+      <p class="view-sub">Do primeiro passo à elite. Sem desculpas, sem equipamento obrigatório.</p>
+      <div id="fitness-plans" class="course-grid"></div>
+    </section>
+
+    <!-- ===== DETALHE DO TREINO ===== -->
+    <section id="view-fitness-detail" class="view">
+      <button class="back-btn" data-back>← Voltar</button>
+      <h1 class="view-title" id="fit-title"></h1>
+      <p class="view-sub" id="fit-desc"></p>
+      <div class="fit-meta" id="fit-meta"></div>
+      <div id="fit-exercises" class="lessons-list"></div>
+      <div class="fit-start-row">
+        <button id="btn-start-workout" class="btn-primary">▶ Iniciar treino</button>
+      </div>
+    </section>
+
+    <!-- ===== TIMER DE TREINO ===== -->
+    <section id="view-workout" class="view">
+      <button class="back-btn" data-back>← Sair do treino</button>
+      <div class="workout-box">
+        <div class="workout-phase" id="workout-phase">PRÓXIMO</div>
+        <div class="workout-name" id="workout-name"></div>
+        <div class="workout-timer" id="workout-timer">--</div>
+        <div class="workout-detail" id="workout-detail"></div>
+        <div class="workout-controls">
+          <button id="workout-prev" class="btn-secondary">← Anterior</button>
+          <button id="workout-pause" class="btn-secondary">⏸ Pausar</button>
+          <button id="workout-skip" class="btn-secondary">Pular →</button>
+        </div>
+        <div class="workout-progress" id="workout-progress"></div>
+      </div>
+    </section>
+
+    <!-- ===== TEMAS ===== -->
+    <section id="view-themes" class="view">
+      <h1 class="view-title">Temas &amp; Ambientes</h1>
+      <p class="view-sub">31 temas com animações únicas em tempo real — do Harvard clássico ao FBI, espaço e natureza.</p>
+      <div id="themes-grid" class="themes-grid"></div>
+    </section>
+
+    <!-- ===== FERRAMENTAS ===== -->
+    <section id="view-tools" class="view">
+      <h1 class="view-title">Ferramentas</h1>
+      <p class="view-sub">Utilitários integrados — geradores e calculadoras calibrados com dados reais de 2026.</p>
+      <div class="tools-grid">
+        <div class="tool-card" id="tool-sensi-card">
+          <div class="tool-ico">🎯</div>
+          <div class="tool-name">Gerador de Sensi — Free Fire</div>
+          <div class="tool-desc">Sensi completa (6 controles), DPI e botão de tiro calibrados pelo seu aparelho, Hz, estilo e dedos. Baseado em dados de creators e guias de 2026.</div>
+          <button class="btn-primary" id="btn-open-sensi">Abrir gerador</button>
+        </div>
+      </div>
+
+      <!-- Gerador de Sensi (painel embutido) -->
+      <div id="sensi-panel" class="sensi-panel hidden">
+        <div class="sensi-head">
+          <h2>🎯 Gerador de Sensi — Free Fire</h2>
+          <button id="sensi-close" class="tb-btn">✕</button>
+        </div>
+        <div class="sensi-form">
+          <div class="sensi-field">
+            <label>Aparelho</label>
+            <select id="sensi-device">
+              <option value="basico">Android básico (2-3 GB RAM)</option>
+              <option value="medio" selected>Android intermediário (4-6 GB)</option>
+              <option value="topo">Android top de linha (8 GB+)</option>
+              <option value="iphone">iPhone</option>
+              <option value="tablet">Tablet</option>
+              <option value="emulador">Emulador (PC)</option>
+            </select>
+          </div>
+          <div class="sensi-field">
+            <label>Taxa da tela (Hz)</label>
+            <select id="sensi-hz">
+              <option value="60" selected>60 Hz</option>
+              <option value="90">90 Hz</option>
+              <option value="120">120 Hz</option>
+            </select>
+          </div>
+          <div class="sensi-field">
+            <label>Estilo de jogo</label>
+            <select id="sensi-style">
+              <option value="equilibrado" selected>Equilibrado</option>
+              <option value="agressivo">Agressivo (rush/close)</option>
+              <option value="sniper">Sniper (longa distância)</option>
+            </select>
+          </div>
+          <div class="sensi-field">
+            <label>Dedos</label>
+            <select id="sensi-fingers">
+              <option value="2">2 dedos</option>
+              <option value="3">3 dedos</option>
+              <option value="4" selected>4 dedos</option>
+            </select>
+          </div>
+          <div class="sensi-field sensi-dpi-field">
+            <label>DPI (Android) — <span id="sensi-dpi-val">auto</span></label>
+            <input id="sensi-dpi" type="range" min="0" max="1200" step="20" value="0">
+          </div>
+          <button id="sensi-generate" class="btn-primary sensi-generate">⚡ Gerar minha sensi</button>
+        </div>
+
+        <div id="sensi-result" class="sensi-result hidden">
+          <div class="sensi-result-grid" id="sensi-values"></div>
+          <div class="sensi-extra" id="sensi-extra"></div>
+          <div class="sensi-actions">
+            <button id="sensi-copy" class="btn-secondary">📋 Copiar sensi</button>
+            <button id="sensi-reset" class="btn-secondary">🔄 Gerar de novo</button>
+          </div>
+          <p class="sensi-note">⚠ Ponto de partida calibrado — ajuste ±5 no Clube de Tiro até a mira cravar a cabeça. Sensi copiada de outro aparelho não funciona: cada tela/Hz/DPI tem sua velocidade efetiva.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TUTOR IA ===== -->
+    <section id="view-tutor" class="view">
+      <div class="tutor-head">
+        <div>
+          <h1 class="view-title">Tutor IA <span class="tutor-real-badge">IA REAL</span></h1>
+          <p class="view-sub">Conectado a um modelo de linguagem de verdade (OpenAI, Groq, Gemini, OpenRouter, Ollama ou endpoint compatível). Suas perguntas, o curso, a aula e o código aberto viram contexto — não existe resposta roteirizada.</p>
+        </div>
+        <div class="tutor-head-actions">
+          <span id="tutor-status" class="tutor-status off">● Verificando…</span>
+          <button id="tutor-cfg-toggle" class="btn-secondary">⚙ Configurar IA</button>
+        </div>
+      </div>
+
+      <!-- Painel de configuração -->
+      <div id="tutor-config" class="tutor-config hidden">
+        <div class="tc-title">⚙ Conexão com o modelo de linguagem</div>
+        <div class="tc-grid">
+          <label class="tc-field"><span>Provedor</span>
+            <select id="tutor-cfg-provider"></select>
+          </label>
+          <label class="tc-field"><span>URL base (compatível com OpenAI)</span>
+            <input id="tutor-cfg-base" type="text" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="tc-field"><span>Modelo</span>
+            <input id="tutor-cfg-model" type="text" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="tc-field"><span>Chave de API <small id="tutor-cfg-key-state"></small></span>
+            <input id="tutor-cfg-key" type="password" placeholder="cole aqui sua chave (não é exibida depois de salvar)" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="tc-field tc-temp"><span>Temperatura: <b id="tutor-cfg-temp-val">0.6</b> <small>(0 = objetiva · 1 = criativa)</small></span>
+            <input id="tutor-cfg-temp" type="range" min="0" max="1.5" step="0.1" value="0.6">
+          </label>
+          <div class="tc-field tc-note">
+            <span>Privacidade</span>
+            <p>🔒 A chave é salva apenas no seu computador (pasta de dados do app) e usada pelo processo principal para chamar o provedor. Ela nunca é enviada à interface, a logs ou a arquivos do projeto. Você também pode usar a variável de ambiente <code id="tutor-cfg-env">OPENAI_API_KEY</code> ou <code>MILL_AI_KEY</code>. Sem chave, use o <strong>Ollama</strong> local (grátis).</p>
+          </div>
+        </div>
+        <div class="tc-actions">
+          <button id="tutor-cfg-save" class="btn-primary">💾 Salvar configuração</button>
+          <button id="tutor-cfg-test" class="btn-secondary">🔌 Testar conexão</button>
+          <button id="tutor-cfg-clear" class="btn-secondary">🗑 Remover chave deste provedor</button>
+          <button id="tutor-cfg-close" class="btn-secondary">Fechar</button>
+        </div>
+        <div id="tutor-cfg-result" class="tc-result"></div>
+      </div>
+
+      <!-- Contexto ativo -->
+      <div id="tutor-context" class="tutor-context hidden">
+        <span class="tc-ctx-label">📎 Contexto ativo:</span>
+        <span id="tutor-context-text" class="tc-ctx-text"></span>
+        <button id="tutor-context-clear" class="tc-ctx-clear" title="Limpar contexto">✕ limpar</button>
+      </div>
+
+      <div class="tutor-box">
+        <div id="tutor-chat" class="tutor-chat"></div>
+        <div id="tutor-typing" class="tutor-typing hidden"><span></span><span></span><span></span> <em>o modelo está escrevendo…</em></div>
+        <div class="tutor-input-row">
+          <textarea id="tutor-input" rows="2" placeholder="Pergunte qualquer coisa… (Enter envia · Shift+Enter quebra linha)"></textarea>
+          <div class="tutor-send-col">
+            <button id="tutor-send" class="btn-primary">Enviar ➤</button>
+            <button id="tutor-stop" class="btn-secondary hidden">■ Parar</button>
+          </div>
+        </div>
+        <div class="tutor-quick" id="tutor-quick">
+          <button class="tutor-chip" data-q="Explique este conceito com um exemplo do dia a dia e depois proponha um exercício.">💡 Exemplo + exercício</button>
+          <button class="tutor-chip" data-q="Monte um plano de estudo de 7 dias para esta aula, com metas diárias e revisão espaçada.">🗓 Plano de 7 dias</button>
+          <button class="tutor-chip" data-q="Quais são os 5 erros mais comuns neste tema e como evitá-los?">⚠ Erros comuns</button>
+          <button class="tutor-chip" data-q="Me faça 5 perguntas de prova sobre esta aula, uma de cada vez, e corrija minhas respostas.">📝 Simulado guiado</button>
+          <button class="tutor-chip" data-q="Explique linha por linha o código que está no contexto, incluindo o que cada variável faz.">🔍 Explicar o código</button>
+          <button class="tutor-chip" data-q="Resuma a aula em 10 tópicos e diga o que costuma cair em prova.">📌 Resumo para prova</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONFIGURAÇÕES ===== -->
+    <section id="view-settings" class="view">
+      <h1 class="view-title">Configurações</h1>
+      <div class="settings-panel">
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Meta diária de lições</div>
+            <div class="setting-desc">Quantas lições quer completar por dia.</div>
+          </div>
+          <input id="setting-goal" type="number" min="1" max="20" class="num-input">
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Notificações</div>
+            <div class="setting-desc">Aviso nativo ao concluir lições e metas.</div>
+          </div>
+          <button id="setting-notify-test" class="btn-secondary">Testar notificação</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Tamanho da fonte</div>
+            <div class="setting-desc">Acessibilidade — escala toda a interface.</div>
+          </div>
+          <div class="a11y-group">
+            <button class="btn-secondary a11y-font" data-scale="md">A</button>
+            <button class="btn-secondary a11y-font" data-scale="lg">A+</button>
+            <button class="btn-secondary a11y-font" data-scale="xl">A++</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Alto contraste</div>
+            <div class="setting-desc">Aumenta contraste e saturação da interface.</div>
+          </div>
+          <button id="setting-contrast" class="btn-secondary">Ativar</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Reduzir animações</div>
+            <div class="setting-desc">Desliga partículas e transições (conforto / acessibilidade).</div>
+          </div>
+          <button id="setting-motion" class="btn-secondary">Ativar</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">🤖 Tutor IA (modelo de linguagem)</div>
+            <div class="setting-desc">Configure provedor, modelo e chave para usar IA real nas aulas e no chat.</div>
+          </div>
+          <button id="setting-open-tutor-cfg" class="btn-secondary">Abrir configuração da IA</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Reiniciar progresso</div>
+            <div class="setting-desc">Apaga todo o progresso salvo (lições, XP, provas e tutoriais concluídos).</div>
+          </div>
+          <button id="setting-reset" class="btn-danger">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <div class="about-logo">🏆</div>
+        <div class="about-info">
+          <div class="about-title">Millionário Academy <span class="about-ver">v1.0</span></div>
+          <div class="about-credit">👑 Criador: <strong>Mr Loran3k</strong></div>
+          <ul class="about-features">
+            <li><strong>695 cursos</strong> e <strong>216.616 aulas</strong> — <strong>72 matérias de Harvard</strong> (30 disciplinas próprias + 42 no catálogo), incluindo Math 55a, Cálculo Multivariável, Physics 15a/15b, Chemistry 10, Life Sciences 1a, Astronomy 16, CS 121, Government 20, Philosophy 1, Psychology 1 e History of Science 120, além de Termux, OSINT, FBI, Medicina, Kali, Servidores e Ferramentas.</li>
+            <li><strong>Videoaulas em todos os cursos</strong> — player offline com slides narrados, capítulos, barra de progresso, velocidade, legendas (CC), transcrição, tela cheia e narração por voz pt-BR opcional (mais de 21 mil videoaulas na grade).</li>
+            <li><strong>Didática de professor de Harvard</strong> em todas as aulas: nota do professor, objetivos de aprendizagem, aula expositiva, exemplo trabalhado, verificação socrática, síntese e checklist de domínio. Matemática 100% pura, sem JavaScript ou Python.</li>
+            <li><strong>Biblioteca</strong> com 36 documentos oficiais comentados (CF/88, SUS, ANVISA, Lei 12.737, LGPD, LAI, RFC 5322, Termux Wiki, CPP, ISO 27001, NIST CSF, OWASP, materiais do FBI) e 60 tutoriais práticos interativos com 30 mockups.</li>
+            <li><strong>Explicação de código linha a linha</strong> nas aulas de programação, com copiar e “Explicar com IA”, e <strong>Tutor IA real</strong> com streaming e contexto de curso, aula e código.</li>
+            <li>Aplicativo desktop Electron — funciona offline; só a IA acessa a internet quando você configura uma chave.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== PLAYER DE MÚSICA ===== -->
+<div id="music-player" class="hidden">
+  <div class="mp-head">
+    <span class="mp-title">♪ Trilha Sonora</span>
+    <button id="mp-close" class="tb-btn">✕</button>
+  </div>
+  <div class="mp-tracks" id="mp-tracks"></div>
+  <div class="mp-controls">
+    <button id="mp-prev" class="mp-btn">⏮</button>
+    <button id="mp-play" class="mp-btn mp-play">▶</button>
+    <button id="mp-next" class="mp-btn">⏭</button>
+    <input id="mp-vol" type="range" min="0" max="100" value="40" class="mp-vol">
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" class="hidden"></div>
+
+<script src="js/themes.js"></script>
+<script src="js/data-courses.js"></script>
+<script src="js/data-courses-python.js"></script>
+<script src="js/data-courses-ceo.js"></script>
+<script src="js/data-courses-harvard.js"></script>
+<script src="js/data-courses-catalog.js"></script>
+<script src="js/data-courses-math.js"></script>
+<script src="js/data-courses-langs.js"></script>
+<script src="js/data-courses-dev.js"></script>
+<script src="js/data-courses-security.js"></script>
+<script src="js/data-courses-tech.js"></script>
+<script src="js/data-courses-life.js"></script>
+<script src="js/data-courses-games.js"></script>
+<script src="js/data-courses-redacao.js"></script>
+<script src="js/data-courses-tech2.js"></script>
+<script src="js/data-courses-eeb.js"></script>
+<script src="js/data-courses-skills.js"></script>
+<script src="js/data-courses-extra1.js"></script>
+<script src="js/data-courses-extra2.js"></script>
+<script src="js/data-courses-extra3.js"></script>
+<script src="js/data-courses-extra4.js"></script>
+<script src="js/data-courses-extra5.js"></script>
+<script src="js/data-courses-extra6.js"></script>
+<script src="js/data-courses-pro.js"></script>
+<script src="js/data-exercises.js"></script>
+<script src="js/data-exams.js"></script>
+<script src="js/data-motivation.js"></script>
+<script src="js/data-fitness.js"></script>
+<script src="js/data-algorithms.js"></script>
+<script src="js/data-sensi.js"></script>
+<script src="js/data-deep-1.js"></script>
+<script src="js/data-deep-2.js"></script>
+<script src="js/data-deep-3.js"></script>
+<script src="js/data-deep-4.js"></script>
+<script src="js/data-deep-5.js"></script>
+<script src="js/data-deep-6.js"></script>
+<script src="js/data-deep-7.js"></script>
+<script src="js/data-deep-8.js"></script>
+<script src="js/data-deep-9.js"></script>
+<script src="js/data-deep-10.js"></script>
+<script src="js/data-deep-11.js"></script>
+<script src="js/data-deep-12.js"></script>
+<script src="js/data-deep-13.js"></script>
+<script src="js/data-deep-14.js"></script>
+<script src="js/data-deep-15.js"></script>
+<script src="js/data-deep-16.js"></script>
+<script src="js/data-deep-17.js"></script>
+<script src="js/data-deep-18.js"></script>
+<script src="js/data-deep-19.js"></script>
+<script src="js/data-deep-20.js"></script>
+<script src="js/data-deep-21.js"></script>
+<script src="js/data-deep-22.js"></script>
+<script src="js/data-deep-23.js"></script>
+<script src="js/data-deep-24.js"></script>
+<script src="js/data-deep-25.js"></script>
+<script src="js/data-deep-26.js"></script>
+<script src="js/data-docs.js"></script>
+<script src="js/data-docs-2.js"></script>
+<script src="js/data-docs-3.js"></script>
+<script src="js/data-docs-4.js"></script>
+<script src="js/data-docs-5.js"></script>
+<script src="js/data-docs-6.js"></script>
+<script src="js/data-docs-7.js"></script>
+<script src="js/data-tutorials.js"></script>
+<script src="js/data-tutorials-2.js"></script>
+<script src="js/data-tutorials-3.js"></script>
+<script src="js/data-tutorials-4.js"></script>
+<script src="js/data-tutorials-5.js"></script>
+<script src="js/data-tutorials-6.js"></script>
+<script src="js/data-tutorials-7.js"></script>
+<script src="js/data-tutorials-8.js"></script>
+<script src="js/library.js"></script>
+<script src="js/practical.js"></script>
+<script src="js/data-practices.js"></script>
+<script src="js/data-practices-2.js"></script>
+<script src="js/data-practices-3.js"></script>
+<script src="js/data-practices-4.js"></script>
+<script src="js/data-practices-5.js"></script>
+<script src="js/data-university.js"></script>
+<script src="js/university.js"></script>
+<script src="js/videoaula.js"></script>
+<script src="js/code-explain.js"></script>
+<script src="js/music.js"></script>
+<script src="js/ai-tutor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+/* ============ TEMAS (cores de fundo por tema) ============ */
+
+/* Padrão: Escuro */
+body.theme-dark {
+  --bg: #0a0a12;
+  --bg2: #12121f;
+  background: #0a0a12;
+}
+
+/* Tema: Neve */
+body.theme-snow {
+  --bg: #0c1420;
+  --bg2: #14202f;
+  background: linear-gradient(180deg, #0c1420 0%, #16283c 60%, #1d3450 100%);
+  --accent: #7ec8ff;
+  --accent2: #b8e4ff;
+}
+body.theme-snow .stat-card,
+body.theme-snow .course-card,
+body.theme-snow .lesson-row,
+body.theme-snow .lesson-content,
+body.theme-snow .daily-goal,
+body.theme-snow .tutor-box,
+body.theme-snow .setting-row,
+body.theme-snow .exercise-statement {
+  background: rgba(180, 220, 255, 0.06);
+  border-color: rgba(180, 220, 255, 0.14);
+}
+body.theme-snow #sidebar { background: rgba(12, 22, 36, 0.7); }
+body.theme-snow #titlebar { background: rgba(12, 22, 36, 0.75); }
+
+/* Tema: Espaço */
+body.theme-space {
+  --bg: #05030f;
+  --bg2: #0d0a24;
+  background: radial-gradient(ellipse at 20% 10%, #1a0f3c 0%, #05030f 55%),
+              radial-gradient(ellipse at 85% 80%, #2a0f3c 0%, transparent 50%);
+  background-color: #05030f;
+  --accent: #a78bfa;
+  --accent2: #f0abfc;
+}
+body.theme-space .stat-card,
+body.theme-space .course-card,
+body.theme-space .lesson-row,
+body.theme-space .lesson-content,
+body.theme-space .daily-goal,
+body.theme-space .tutor-box,
+body.theme-space .setting-row,
+body.theme-space .exercise-statement {
+  background: rgba(120, 80, 220, 0.07);
+  border-color: rgba(167, 139, 250, 0.18);
+}
+body.theme-space #sidebar { background: rgba(8, 5, 20, 0.75); }
+body.theme-space #titlebar { background: rgba(8, 5, 20, 0.8); }
+
+/* Tema: Hacker */
+body.theme-hacker {
+  --bg: #020803;
+  --bg2: #04120a;
+  background: #020803;
+  --accent: #22ff66;
+  --accent2: #66ff99;
+  --text: #b8ffcc;
+  --text-dim: #5aa877;
+  --gold: #aaff44;
+}
+body.theme-hacker .stat-card,
+body.theme-hacker .course-card,
+body.theme-hacker .lesson-row,
+body.theme-hacker .lesson-content,
+body.theme-hacker .daily-goal,
+body.theme-hacker .tutor-box,
+body.theme-hacker .setting-row,
+body.theme-hacker .exercise-statement {
+  background: rgba(0, 255, 100, 0.04);
+  border-color: rgba(0, 255, 100, 0.18);
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+body.theme-hacker #sidebar { background: rgba(2, 10, 4, 0.85); }
+body.theme-hacker #titlebar { background: rgba(2, 10, 4, 0.85); }
+body.theme-hacker .view-title { text-shadow: 0 0 18px rgba(34, 255, 102, 0.5); }
+body.theme-hacker .stat-num {
+  background: linear-gradient(135deg, #22ff66, #00cc88);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.theme-hacker .lesson-content code { color: #66ff99; background: rgba(0,255,100,0.08); border-color: rgba(0,255,100,0.2); }
+body.theme-hacker .lesson-content pre { background: #010c04; color: #88ffaa; }
+
+/* Tema: Buraco Negro */
+body.theme-blackhole {
+  --bg: #000000;
+  --bg2: #0a0510;
+  background: #000;
+  --accent: #ff7a3c;
+  --accent2: #ffb347;
+  --text: #f5e9dd;
+  --text-dim: #a08870;
+}
+body.theme-blackhole .stat-card,
+body.theme-blackhole .course-card,
+body.theme-blackhole .lesson-row,
+body.theme-blackhole .lesson-content,
+body.theme-blackhole .daily-goal,
+body.theme-blackhole .tutor-box,
+body.theme-blackhole .setting-row,
+body.theme-blackhole .exercise-statement {
+  background: rgba(255, 122, 60, 0.05);
+  border-color: rgba(255, 122, 60, 0.2);
+}
+body.theme-blackhole #sidebar { background: rgba(0, 0, 0, 0.85); }
+body.theme-blackhole #titlebar { background: rgba(0, 0, 0, 0.85); }
+body.theme-blackhole .stat-num {
+  background: linear-gradient(135deg, #ff7a3c, #ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Tema: Liquid Glass */
+body.theme-glass {
+  --bg: #101623;
+  --bg2: #182236;
+  background: linear-gradient(135deg, #0f1626 0%, #16233c 45%, #1a2c4a 100%);
+  --accent: #5eead4;
+  --accent2: #93c5fd;
+}
+body.theme-glass .stat-card,
+body.theme-glass .course-card,
+body.theme-glass .lesson-row,
+body.theme-glass .lesson-content,
+body.theme-glass .daily-goal,
+body.theme-glass .tutor-box,
+body.theme-glass .setting-row,
+body.theme-glass .exercise-statement {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 32px rgba(0,0,0,0.25);
+}
+body.theme-glass #sidebar {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(28px) saturate(1.5);
+  border-right: 1px solid rgba(255,255,255,0.14);
+}
+body.theme-glass #titlebar {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(28px) saturate(1.5);
+}
+body.theme-glass #music-player {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(32px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+
+/* Tema: iOS Glass (vidro vibrante estilo iOS 26) */
+body.theme-ios {
+  --bg: #14182b;
+  --bg2: #1c2340;
+  background: #14182b;
+  --accent: #6ee7ff;
+  --accent2: #c4b5fd;
+}
+body.theme-ios .stat-card,
+body.theme-ios .course-card,
+body.theme-ios .lesson-row,
+body.theme-ios .lesson-content,
+body.theme-ios .daily-goal,
+body.theme-ios .tutor-box,
+body.theme-ios .setting-row,
+body.theme-ios .exercise-statement,
+body.theme-ios .exam-question,
+body.theme-ios .quote-card,
+body.theme-ios .daily-quote,
+body.theme-ios .workout-box {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(30px) saturate(1.8);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 12px 40px rgba(0,0,0,0.3);
+  border-radius: 20px;
+}
+body.theme-ios #sidebar {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(34px) saturate(1.8);
+  border-right: 1px solid rgba(255,255,255,0.16);
+}
+body.theme-ios #titlebar {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(34px) saturate(1.8);
+}
+body.theme-ios #music-player {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(36px) saturate(1.9);
+  border: 1px solid rgba(255,255,255,0.26);
+  border-radius: 22px;
+}
+body.theme-ios .nav-item.active {
+  background: rgba(110, 231, 255, 0.16);
+  border: 1px solid rgba(110, 231, 255, 0.4);
+}
+
+/* Tema: Aurora */
+body.theme-aurora {
+  --bg: #04121a;
+  --bg2: #082030;
+  background: linear-gradient(180deg, #04121a 0%, #06202c 60%, #04121a 100%);
+  --accent: #34d399;
+  --accent2: #67e8f9;
+}
+body.theme-aurora .stat-card,
+body.theme-aurora .course-card,
+body.theme-aurora .lesson-row,
+body.theme-aurora .lesson-content,
+body.theme-aurora .daily-goal,
+body.theme-aurora .tutor-box,
+body.theme-aurora .setting-row,
+body.theme-aurora .exercise-statement {
+  background: rgba(52, 211, 153, 0.05);
+  border-color: rgba(52, 211, 153, 0.16);
+}
+body.theme-aurora #sidebar { background: rgba(4, 18, 26, 0.75); }
+body.theme-aurora #titlebar { background: rgba(4, 18, 26, 0.8); }
+
+/* Tema: Cyberpunk */
+body.theme-cyberpunk {
+  --bg: #12041a;
+  --bg2: #1c0630;
+  background: #12041a;
+  --accent: #ff2d78;
+  --accent2: #00e5ff;
+  --text: #f0e6ff;
+  --text-dim: #a08cc0;
+  --gold: #ffe600;
+}
+body.theme-cyberpunk .stat-card,
+body.theme-cyberpunk .course-card,
+body.theme-cyberpunk .lesson-row,
+body.theme-cyberpunk .lesson-content,
+body.theme-cyberpunk .daily-goal,
+body.theme-cyberpunk .tutor-box,
+body.theme-cyberpunk .setting-row,
+body.theme-cyberpunk .exercise-statement {
+  background: rgba(255, 45, 120, 0.05);
+  border-color: rgba(255, 45, 120, 0.25);
+}
+body.theme-cyberpunk #sidebar { background: rgba(18, 4, 26, 0.8); }
+body.theme-cyberpunk #titlebar { background: rgba(18, 4, 26, 0.85); }
+body.theme-cyberpunk .view-title { text-shadow: 0 0 20px rgba(255, 45, 120, 0.6); }
+body.theme-cyberpunk .stat-num {
+  background: linear-gradient(135deg, #ff2d78, #00e5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.theme-cyberpunk .lesson-content code { color: #00e5ff; background: rgba(0,229,255,0.08); border-color: rgba(0,229,255,0.25); }
+body.theme-cyberpunk .lesson-content pre { background: #0c0214; color: #ff9ec4; }
+body.theme-cyberpunk .course-tag { background: rgba(0,229,255,0.12); border-color: rgba(0,229,255,0.4); color: #7ff0ff; }
+
+/* Tema: Oceano */
+body.theme-ocean {
+  --bg: #041a2a;
+  --bg2: #06263c;
+  background: linear-gradient(180deg, #06263c 0%, #041a2a 50%, #02101c 100%);
+  --accent: #38bdf8;
+  --accent2: #7dd3fc;
+}
+body.theme-ocean .stat-card,
+body.theme-ocean .course-card,
+body.theme-ocean .lesson-row,
+body.theme-ocean .lesson-content,
+body.theme-ocean .daily-goal,
+body.theme-ocean .tutor-box,
+body.theme-ocean .setting-row,
+body.theme-ocean .exercise-statement {
+  background: rgba(56, 189, 248, 0.06);
+  border-color: rgba(56, 189, 248, 0.18);
+}
+body.theme-ocean #sidebar { background: rgba(4, 26, 42, 0.75); }
+body.theme-ocean #titlebar { background: rgba(4, 26, 42, 0.8); }
+
+/* Tema: Chuva */
+body.theme-rain {
+  --bg: #0a1018;
+  --bg2: #101a26;
+  background: linear-gradient(180deg, #101a26 0%, #0a1018 100%);
+  --accent: #64748b;
+  --accent2: #94a3b8;
+}
+body.theme-rain .stat-card,
+body.theme-rain .course-card,
+body.theme-rain .lesson-row,
+body.theme-rain .lesson-content,
+body.theme-rain .daily-goal,
+body.theme-rain .tutor-box,
+body.theme-rain .setting-row,
+body.theme-rain .exercise-statement {
+  background: rgba(148, 163, 184, 0.06);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+body.theme-rain #sidebar { background: rgba(10, 16, 24, 0.8); }
+body.theme-rain #titlebar { background: rgba(10, 16, 24, 0.85); }
+body.theme-rain .view-title { color: #cbd5e1; }
+
+/* Tema: Fogo */
+body.theme-fire {
+  --bg: #1a0803;
+  --bg2: #2a1005;
+  background: linear-gradient(180deg, #0d0402 0%, #1a0803 60%, #2a1005 100%);
+  --accent: #ff6b35;
+  --accent2: #ffb347;
+  --text: #fff0e6;
+  --text-dim: #c09880;
+  --gold: #ffd700;
+}
+body.theme-fire .stat-card,
+body.theme-fire .course-card,
+body.theme-fire .lesson-row,
+body.theme-fire .lesson-content,
+body.theme-fire .daily-goal,
+body.theme-fire .tutor-box,
+body.theme-fire .setting-row,
+body.theme-fire .exercise-statement {
+  background: rgba(255, 107, 53, 0.06);
+  border-color: rgba(255, 107, 53, 0.22);
+}
+body.theme-fire #sidebar { background: rgba(13, 4, 2, 0.8); }
+body.theme-fire #titlebar { background: rgba(13, 4, 2, 0.85); }
+body.theme-fire .stat-num {
+  background: linear-gradient(135deg, #ff6b35, #ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.theme-fire .view-title { text-shadow: 0 0 24px rgba(255, 107, 53, 0.4); }
+
+/* Tema: Floresta */
+body.theme-forest {
+  --bg: #08140a;
+  --bg2: #0e2012;
+  background: linear-gradient(180deg, #0a1a0e 0%, #08140a 60%, #061008 100%);
+  --accent: #84cc16;
+  --accent2: #bef264;
+  --text: #e8f5e0;
+  --text-dim: #94b888;
+  --gold: #facc15;
+}
+
+/* ============ TEMAS VARIADOS (presets) ============ */
+body.theme-neve-rosa {
+  background: linear-gradient(180deg, #1c0a14 0%, #2a1020 60%, #3a1830 100%);
+  --accent: #ff8ac2; --accent2: #ffc2e0;
+}
+body.theme-gelo {
+  background: linear-gradient(180deg, #081828 0%, #0a2438 60%, #0c2c44 100%);
+  --accent: #7dd3fc; --accent2: #bae6fd;
+}
+body.theme-chuva-neon {
+  background: linear-gradient(180deg, #03101a 0%, #04182a 100%);
+  --accent: #22d3ee; --accent2: #67e8f9;
+}
+body.theme-chuva-dourada {
+  background: linear-gradient(180deg, #161006 0%, #1e1608 100%);
+  --accent: #fbbf24; --accent2: #fde68a;
+}
+body.theme-tempestade {
+  background: linear-gradient(180deg, #0b0f16 0%, #11161f 100%);
+  --accent: #94a3b8; --accent2: #cbd5e1;
+}
+body.theme-lava {
+  background: linear-gradient(180deg, #1c0400 0%, #2a0800 60%, #3a0c00 100%);
+  --accent: #ff4d1c; --accent2: #ff9a3c;
+  --text: #ffe8dd; --text-dim: #c08870;
+}
+body.theme-fogo-azul {
+  background: linear-gradient(180deg, #010614 0%, #031028 60%, #051a3c 100%);
+  --accent: #38bdf8; --accent2: #7dd3fc;
+  --text: #e0f2fe; --text-dim: #7ea8c8;
+}
+body.theme-matrix-roxo {
+  background: #10041a;
+  --accent: #a855f7; --accent2: #c084fc;
+  --text: #ecd9ff; --text-dim: #a080c0;
+}
+body.theme-matrix-roxo .stat-num { background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; background-clip: text; }
+body.theme-matrix-vermelho {
+  background: #160204;
+  --accent: #ef4444; --accent2: #f87171;
+  --text: #ffd9d9; --text-dim: #c08080;
+}
+body.theme-matrix-vermelho .stat-num { background: linear-gradient(135deg, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; }
+body.theme-oceano-profundo {
+  background: linear-gradient(180deg, #010a18 0%, #021428 60%, #031c38 100%);
+  --accent: #3b82f6; --accent2: #60a5fa;
+}
+body.theme-aurora-rosa {
+  background: linear-gradient(180deg, #12041a 0%, #1c0828 100%);
+  --accent: #f472b6; --accent2: #a78bfa;
+}
+body.theme-cyberpunk-verde {
+  background: #021208;
+  --accent: #00ff88; --accent2: #4ade80;
+  --text: #d8ffe8; --text-dim: #68b888;
+}
+body.theme-cyberpunk-verde .view-title { text-shadow: 0 0 20px rgba(0,255,136,0.5); }
+body.theme-galaxia-dourada {
+  background: radial-gradient(ellipse at 70% 25%, #3a2a08 0%, #14100a 55%), #100c04;
+  --accent: #f59e0b; --accent2: #fcd34d;
+  --text: #fdf3dd; --text-dim: #c8a870;
+}
+body.theme-galaxia-dourada .stat-num { background: linear-gradient(135deg, #f59e0b, #fbbf24); -webkit-background-clip: text; background-clip: text; }
+body.theme-neblina {
+  background: linear-gradient(180deg, #12161c 0%, #181e26 100%);
+  --accent: #7ea8c8; --accent2: #a8c4d8;
+  --text-dim: #8090a0;
+}
+body.theme-bolhas-festa {
+  background: linear-gradient(135deg, #1c0824 0%, #2a0c38 60%, #1c0824 100%);
+  --accent: #e879f9; --accent2: #f0abfc;
+}
+body.theme-brisas-outono {
+  background: linear-gradient(180deg, #180e04 0%, #201206 60%, #160c04 100%);
+  --accent: #f97316; --accent2: #fb923c;
+  --text: #fde8d8; --text-dim: #c09878;
+}
+body.theme-floresta-neon {
+  background: linear-gradient(180deg, #031408 0%, #051c0c 100%);
+  --accent: #39ff88; --accent2: #86efac;
+  --text: #d8ffe4; --text-dim: #78c898;
+}
+body.theme-floresta-neon .stat-num { background: linear-gradient(135deg, #39ff88, #22d3ee); -webkit-background-clip: text; background-clip: text; }
+body.theme-forest .stat-card,
+body.theme-forest .course-card,
+body.theme-forest .lesson-row,
+body.theme-forest .lesson-content,
+body.theme-forest .daily-goal,
+body.theme-forest .tutor-box,
+body.theme-forest .setting-row,
+body.theme-forest .exercise-statement {
+  background: rgba(132, 204, 22, 0.05);
+  border-color: rgba(132, 204, 22, 0.16);
+}
+body.theme-forest #sidebar { background: rgba(8, 20, 10, 0.8); }
+body.theme-forest #titlebar { background: rgba(8, 20, 10, 0.85); }
+body.theme-forest .stat-num {
+  background: linear-gradient(135deg, #84cc16, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+}

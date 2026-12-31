@@ -1,0 +1,207 @@
+/* Catálogo de cursos — parte 5: Psicologia & Bem-estar (24), Idiomas & Culturas (22), Games & Mídia Digital (18), Empreendedorismo & Inovação (18), Gastronomia & Turismo (16), Esportes & Performance (18) = 116 */
+module.exports = [
+  {
+    key: 'psicologia', cat: 'Psicologia & Bem-estar', tag: 'Psicologia · 300 aulas',
+    mix: ['psicologia', 'habitos', 'harvard-behavioral', 'harvard-leadership', 'filosofia', 'nutricao', 'harvard-negotiation', 'hx-happiness', 'hx-neuro', 'hx-positiveorg', 'carreira'],
+    topics: [
+      'História e métodos da psicologia', 'Desenvolvimento infantil e apego', 'Adolescência e formação da identidade', 'Fases adultas e envelhecimento',
+      'Aprendizagem, memória e atenção', 'Emoções e regulação emocional', 'Personalidade: traços e teorias', 'Psicologia social: atitudes e grupos',
+      'Vieses cognitivos e heurísticas', 'Condicionamento e modificação de comportamento', 'Terapia cognitivo-comportamental', 'Psicanálise: inconsciente e defesas',
+      'Abordagem humanista e empatia', 'Avaliação psicológica e testes', 'Psicopatologia e classificação diagnóstica', 'Ansiedade e transtornos relacionados',
+      'Depressão e transtornos do humor', 'Estresse, burnout e enfrentamento', 'Mindfulness e práticas contemplativas', 'Ciência do sono e higiene do sono',
+      'Formação e mudança de hábitos', 'Motivação e teoria da autodeterminação', 'Relacionamentos e comunicação não violenta', 'Forças de caráter e florescimento',
+      'Saúde mental no trabalho', 'Psicologia do esporte e performance', 'Psicologia financeira e comportamental', 'Ética profissional e sigilo'
+    ],
+    courses: [
+      ['cx-psicologia-geral', 'Psicologia Geral: Ciência do Comportamento', '🧠', 'História, métodos de pesquisa, percepção, aprendizagem, memória, emoção, personalidade e comportamento social.'],
+      ['cx-psicologia-desenvolvimento', 'Psicologia do Desenvolvimento: Da Infância à Velhice', '👶', 'Apego, desenvolvimento cognitivo e moral, adolescência, vida adulta, envelhecimento e crises do ciclo vital.'],
+      ['cx-psicologia-social', 'Psicologia Social e Relações Interpessoais', '👥', 'Atitudes, influência social, preconceito, grupos, obediência, conformidade e relações intergrupais.'],
+      ['cx-terapia-cognitiva', 'Terapia Cognitivo-Comportamental (TCC)', '💭', 'Modelo cognitivo, distorções, reestruturação cognitiva, exposição, ativação comportamental e protocolos clínicos.'],
+      ['cx-psicanalise', 'Psicanálise: Conceitos Fundamentais', '🛋️', 'Inconsciente, pulsão, repressão, transferência, sonhos, mecanismos de defesa e leitura de Freud e Lacan.'],
+      ['cx-humanista', 'Psicologia Humanista e Abordagem Centrada na Pessoa', '🌱', 'Rogers, Maslow, aceitação incondicional, empatia, autoatualização e relação terapêutica.'],
+      ['cx-neuropsicologia', 'Neuropsicologia e Avaliação Cognitiva', '🧩', 'Funções executivas, memória, linguagem, atenção, testes neuropsicológicos e reabilitação cognitiva.'],
+      ['cx-psicopatologia', 'Psicopatologia e Diagnóstico Psicológico', '📋', 'DSM-5, CID-11, entrevista diagnóstica, diagnóstico diferencial, laudos e cuidado ético.'],
+      ['cx-ansiedade', 'Ansiedade: Entender e Manejar', '😰', 'Ansiedade normal e patológica, pânico, fobias, ansiedade social, TOC, respiração e ferramentas de enfrentamento.'],
+      ['cx-depressao', 'Depressão e Humor: Compreensão e Cuidado', '🌧️', 'Transtorno depressivo, distimia, bipolaridade, sinais de alerta, tratamento e rede de apoio.'],
+      ['cx-mindfulness', 'Mindfulness, Meditação e Atenção Plena', '🧘', 'Práticas formais e informais, respiração, corpo, pensamentos, compaixão e integração na rotina.'],
+      ['cx-habitos', 'Ciência dos Hábitos e Autodisciplina', '⏰', 'Loop do hábito, gatilhos, recompensa, ambiente, atomicidade, rastreamento e consistência.'],
+      ['cx-produtividade-bemestar', 'Produtividade sem Burnout', '⚡', 'Gestão de energia, prioridades, foco profundo, limites, pausas, delegação e prevenção do esgotamento.'],
+      ['cx-sono', 'Sono: Ciência e Higiene do Sono', '😴', 'Ciclos do sono, cronotipo, insônia, rituais noturnos, luz, cafeína e impacto do sono na saúde.'],
+      ['cx-inteligencia-emocional', 'Inteligência Emocional e Regulação das Emoções', '❤️', 'Autoconsciência, autorregulação, empatia, habilidades sociais, reavaliação cognitiva e aceitação.'],
+      ['cx-relacionamentos', 'Relacionamentos, Comunicação e Conflitos', '💞', 'Apego adulto, comunicação não violenta, limites, conflitos saudáveis, confiança e relacionamentos tóxicos.'],
+      ['cx-psicologia-positiva', 'Psicologia Positiva: Forças e Propósito', '🌟', 'Forças de caráter, gratidão, otimismo, flow, relacionamentos positivos, sentido e florescimento.'],
+      ['cx-carreira-proposito', 'Carreira, Propósito e Transições Profissionais', '🧭', 'Autoconhecimento, valores, planejamento de carreira, transições, networking e propósito no trabalho.'],
+      ['cx-saude-mental-trabalho', 'Saúde Mental no Trabalho', '🏢', 'Fatores psicossociais, assédio, liderança saudável, NR-1, programas de bem-estar e prevenção do burnout.'],
+      ['cx-psicologia-financeira', 'Psicologia Financeira e Decisão Econômica', '💰', 'Aversão à perda, ancoragem, contabilidade mental, consumo compulsivo, dívidas e decisões financeiras.'],
+      ['cx-psicologia-esportes', 'Psicologia do Esporte e Alta Performance', '🏅', 'Motivação, foco, rotinas pré-competição, pressão, visualização, coesão de equipe e recuperação.'],
+      ['cx-psicologia-clinica', 'Psicologia Clínica: Entrevista e Aconselhamento', '🗣️', 'Escuta clínica, entrevista inicial, vínculo terapêutico, acolhimento, encaminhamentos e ética.'],
+      ['cx-psicologia-grupos', 'Dinâmica de Grupos e Facilitação', '👥', 'Processos grupais, papéis, liderança, comunicação, conflitos, facilitação de grupos e supervisão.'],
+      ['cx-psicologia-saude', 'Psicologia da Saúde e Cuidado Integral', '🩺', 'Adesão ao tratamento, dor crônica, doenças graves, cuidado familiar, luto e equipe multiprofissional.']
+    ]
+  },
+  {
+    key: 'idiomas', cat: 'Idiomas & Culturas', tag: 'Idiomas · 300 aulas',
+    mix: ['ingles', 'japones', 'espanhol', 'frances', 'alemao', 'mandarin', 'libras', 'redacao', 'literatura', 'harvard-writing'],
+    topics: [
+      'Alfabeto, pronúncia e sons', 'Gramática essencial: tempos verbais', 'Vocabulário por temas do cotidiano', 'Construção de frases e perguntas',
+      'Compreensão auditiva', 'Fluência e pronúncia', 'Leitura e inferência', 'Escrita de textos do dia a dia',
+      'Phrasal verbs e expressões idiomáticas', 'Inglês para reuniões e e-mails', 'Inglês para viagens e aeroporto', 'Expressões de cortesia e etiqueta',
+      'Comunicação intercultural', 'Falsos cognatos e erros comuns', 'Libras: alfabeto manual e sinais básicos', 'Escrita de sinais e estrutura gramatical',
+      'Latim: casos e tradução', 'Grego moderno: alfabeto e frases', 'Russo: alfabeto cirílico', 'Árabe: alfabeto e escrita',
+      'Italiano: pronúncia e gestos', 'Francês: pronúncia e liaison', 'Alemão: casos e ordem das palavras', 'Japonês: escrita e partículas',
+      'Coreano: hangul e formalidade', 'Mandarim: tons e pinyin', 'Técnicas de tradução', 'Prática deliberada de idiomas'
+    ],
+    courses: [
+      ['cx-ingles-conversacao', 'Inglês para Conversação: Fluência do Dia a Dia', '🗣️', 'Listening, speaking, pronúncia, expressões do cotidiano e prática guiada para destravar a conversação.'],
+      ['cx-ingles-profissional', 'Inglês Profissional: Reuniões, E-mails e Apresentações', '💼', 'Vocabulário corporativo, e-mails, reuniões, negociação, apresentações e entrevistas de emprego em inglês.'],
+      ['cx-ingles-viagem', 'Inglês para Viagens e Situações Reais', '✈️', 'Aeroporto, hotel, restaurante, transporte, compras, emergências e conversas típicas de viagem.'],
+      ['cx-ingles-vestibular', 'Inglês para Vestibulares e Concursos', '📝', 'Estratégias de leitura, vocabulário recorrente, gramática em contexto e resolução de provas de inglês.'],
+      ['cx-ingles-tecnico', 'Inglês Técnico para TI e Engenharia', '💻', 'Documentação técnica, termos de software e engenharia, reuniões de projeto e leitura de artigos.'],
+      ['cx-espanhol-basico', 'Espanhol: Do Zero à Conversação', '🇪🇸', 'Pronúncia, gramática essencial, vocabulário, diálogos do cotidiano e diferenças entre Espanha e América Latina.'],
+      ['cx-espanhol-profissional', 'Espanhol para Negócios e Carreira', '🤝', 'Espanhol comercial, e-mails, reuniões, apresentações, negociação e cultura de negócios hispânica.'],
+      ['cx-frances-basico', 'Francês: Do Zero à Conversação', '🇫🇷', 'Pronúncia, artigos, tempos verbais, vocabulário cotidiano, listening e diálogos práticos em francês.'],
+      ['cx-frances-cultura', 'Francês para Viagens, Cultura e Gastronomia', '🥐', 'Situações de viagem, museus, culinária, cinema e conversação cultural em francês.'],
+      ['cx-alemao-basico', 'Alemão: Gramática e Conversação Essencial', '🇩🇪', 'Alfabeto, gêneros, casos, ordem das palavras, vocabulário e diálogos do dia a dia em alemão.'],
+      ['cx-italiano', 'Italiano: Língua, Cultura e Conversação', '🇮🇹', 'Pronúncia, verbos, vocabulário, gestos, cultura italiana e conversação prática.'],
+      ['cx-japones-basico', 'Japonês: Hiragana, Katakana e Conversação', '🇯🇵', 'Silabários, vocabulário, partículas, estruturas básicas, cultura e conversação do dia a dia.'],
+      ['cx-coreano', 'Coreano: Hangul e Comunicação Básica', '🇰🇷', 'Alfabeto hangul, pronúncia, estruturas básicas, vocabulário e cultura pop coreana.'],
+      ['cx-mandarim-basico', 'Mandarim: Tons, Pinyin e Conversação', '🇨🇳', 'Tons, pinyin, caracteres essenciais, estruturas básicas e diálogos introdutórios em mandarim.'],
+      ['cx-libras', 'Libras: Língua Brasileira de Sinais', '🤟', 'Alfabeto manual, sinais básicos, estrutura gramatical, cultura surda e comunicação inclusiva.'],
+      ['cx-portugues-estrangeiros', 'Português para Estrangeiros', '🇧🇷', 'Pronúncia, gramática, vocabulário e cultura brasileira para estrangeiros que querem falar português.'],
+      ['cx-latim', 'Latim: Língua, Cultura e Textos Clássicos', '🏛️', 'Morfologia, casos, sintaxe, tradução de textos de César, Cícero e Virgílio e herança do latim.'],
+      ['cx-grego', 'Grego Moderno: Alfabeto e Conversação', '🇬🇷', 'Alfabeto grego, pronúncia, vocabulário, frases essenciais e cultura da Grécia contemporânea.'],
+      ['cx-russo', 'Russo: Cirílico e Comunicação Essencial', '🇷🇺', 'Alfabeto cirílico, pronúncia, casos básicos, vocabulário e conversação introdutória em russo.'],
+      ['cx-arabe', 'Árabe: Alfabeto e Conversação Básica', '📖', 'Alfabeto árabe, sons, escrita, vocabulário essencial, saudações e cultura árabe.'],
+      ['cx-culturas-mundo', 'Culturas do Mundo: Etiqueta e Comunicação Intercultural', '🌍', 'Diferenças culturais, etiqueta, negociação internacional, estereótipos e competência intercultural.'],
+      ['cx-traducao', 'Tradução e Interpretação: Técnicas e Ferramentas', '🌐', 'Fidelidade, equivalência, tradução técnica e literária, interpretação simultânea, memórias de tradução e IA.']
+    ]
+  },
+  {
+    key: 'games', cat: 'Games & Mídia Digital', tag: 'Games · 300 aulas',
+    mix: ['gamedev', 'unity', 'freefire', 'otimizacao', 'esports', 'capcut', 'youtube', 'python', 'logica', 'javascript', 'web3', 'cx-game-design', 'cx-programacao-games'],
+    topics: [
+      'Mecânicas, dinâmicas e estética (MDA)', 'Game loop e balanço de jogo', 'Prototipagem rápida e paper prototype', 'Narrativa interativa e escolhas',
+      'Level design e fluxo do jogador', 'Pixel art e animação 2D', 'Modelagem 3D para jogos', 'Física e colisões em jogos',
+      'Programação em C# na Unity', 'GDScript e Godot', 'Blueprints e Unreal Engine', 'IA de inimigos e pathfinding',
+      'Game feel, feedback e polimento', 'Áudio, trilha e efeitos sonoros', 'UI e UX para jogos', 'Monetização e modelos free-to-play',
+      'Publicação e marketing de jogos indie', 'Jogos mobile e lojas de aplicativos', 'Otimização, draw calls e FPS', 'Esports: campeonatos e gestão de equipes',
+      'Streaming e comunidade gamer', 'Realidade virtual e aumentada', 'Jogos sérios e educação', 'Carreiras e estúdios de games'
+    ],
+    courses: [
+      ['cx-game-design', 'Game Design: Mecânicas, Dinâmicas e Estética', '🎮', 'MDA, tipos de jogadores, loop central, balanceamento, prototipagem e documentação de design (GDD).'],
+      ['cx-roteiro-games', 'Narrativa e Roteiro para Jogos', '📜', 'Worldbuilding, personagens, diálogos ramificados, narrativa ambiental e integração entre história e mecânica.'],
+      ['cx-unity-pratica', 'Desenvolvimento de Jogos 2D na Unity', '🕹️', 'Cenas, GameObjects, física 2D, animações, UI, áudio, build e publicação de um jogo 2D completo.'],
+      ['cx-unreal', 'Unreal Engine: Criação de Jogos 3D', '🧱', 'Interface, level blockout, materiais, iluminação, Blueprints, física e empacotamento de projetos 3D.'],
+      ['cx-godot', 'Godot Engine: Do Zero ao Primeiro Jogo', '🤖', 'GDScript, nós, cenas, sinais, física, tilemaps, UI e exportação de jogos 2D e 3D.'],
+      ['cx-programacao-games', 'Programação de Jogos: Lógica e Algoritmos', '👾', 'Loops, colisão, vetores, máquina de estados, IA simples, otimização e padrões em jogos.'],
+      ['cx-arte-games', 'Arte para Games: Pixel Art e Concept Art', '🎨', 'Paletas, sprites, animação quadro a quadro, tilesets, concept art e direção de arte de jogos.'],
+      ['cx-game-audio', 'Áudio e Música para Jogos', '🎵', 'Efeitos sonoros, música adaptativa, middlewares, mixagem e implementação de áudio em engines.'],
+      ['cx-level-design', 'Level Design e Experiência do Jogador', '🗺️', 'Blockout, ritmo, ensino pelo design, orientação espacial, playtest e iteração de fases.'],
+      ['cx-producao-games', 'Produção de Jogos e Indie Business', '💼', 'Escopo, cronograma, Steam, wishlist, publishers, orçamento, marketing e lançamento de jogos indie.'],
+      ['cx-esports-gestao', 'Gestão de Esports e Competições', '🏆', 'Organização de campeonatos, regras, arbitragem, gestão de equipes, patrocínio e transmissão.'],
+      ['cx-streaming', 'Streaming e Criação de Conteúdo Gamer', '📺', 'Setup, OBS, agenda, comunidade, cortes, marcas, monetização e crescimento em plataformas de streaming.'],
+      ['cx-realidade-aumentada', 'Realidade Aumentada e Realidade Virtual', '🥽', 'Fundamentos de XR, engines, rastreamento, interação, conforto visual e aplicações educativas e industriais.'],
+      ['cx-jogos-educativos', 'Jogos Educativos e Gamificação do Ensino', '🎓', 'Design de jogos sérios, mecânicas de reforço, avaliação da aprendizagem e jogos em sala de aula.'],
+      ['cx-otimizacao-jogos', 'Otimização e Performance em Jogos', '⚙️', 'Profiling, draw calls, batching, LOD, pools de objetos, memória e FPS estável em diferentes dispositivos.'],
+      ['cx-jogos-mobile', 'Desenvolvimento de Jogos Mobile', '📱', 'Toque, sensores, aspectos de tela, lojas de aplicativos, anúncios, retenção e publicação mobile.'],
+      ['cx-ia-jogos', 'Inteligência Artificial em Jogos', '🧠', 'FSM, behavior trees, pathfinding, utility AI, aprendizado de máquina e NPCs críveis.'],
+      ['cx-industria-games', 'Indústria de Games: Mercado e Carreiras', '🌎', 'Panorama global e brasileiro, estúdios, papéis, portfólio, freelancing e oportunidades na indústria.']
+    ]
+  },
+  {
+    key: 'empreendedorismo', cat: 'Empreendedorismo & Inovação', tag: 'Empreend. · 300 aulas',
+    mix: ['negocios', 'vendas', 'marketing', 'product', 'agile', 'financas', 'harvard-entrepreneurship', 'harvard-strategy', 'harvard-finance', 'harvard-negotiation', 'hx-digtrans', 'hx-fintech', 'hx-socialentre'],
+    topics: [
+      'Problema do cliente e hipóteses', 'Entrevistas de discovery sem viés', 'Lean Canvas e proposta de valor', 'MVP e experimentos',
+      'Product-market fit e sinais de tração', 'Métricas de startup: cohort, churn e LTV', 'Growth loops e canais de aquisição', 'Founder-led sales',
+      'Pitch deck e narrativa', 'Valuation de startups e diluição', 'Term sheet, SAFE e rodadas', 'Cap table e equity para funcionários',
+      'Aceleradoras e ecossistema', 'Inovação aberta e corporate venture', 'Negócios de impacto social', 'Contratos societários e vesting',
+      'Arquitetura técnica escalável', 'Cultura e contratação de startups', 'Rituais de gestão e OKRs', 'Internacionalização e go-to-market global',
+      'M&A e exit', 'Intraempreendedorismo', 'Gestão de caixa e runway', 'Storytelling de marca para startups'
+    ],
+    courses: [
+      ['cx-startup-lean', 'Lean Startup: Validar Ideias e Pivotar', '🚀', 'Ciclo construir-medir-aprender, hipóteses críticas, experimentos baratos, métricas e decisões de pivô.'],
+      ['cx-mvp', 'MVP: Construir o Mínimo Produto Viável', '🛠️', 'Escopo mínimo, protótipos, no-code, testes com usuários, aprendizado validado e evolução do produto.'],
+      ['cx-discovery-clientes', 'Discovery de Clientes e Entrevistas', '🎤', 'Como entrevistar sem induzir respostas, mapear dores, validar problema e documentar aprendizados.'],
+      ['cx-product-market-fit', 'Product-Market Fit: Encontrar e Medir', '🎯', 'Sinais qualitativos e quantitativos, pesquisa de PMF, retenção, NPS e iteração até o encaixe.'],
+      ['cx-pitch', 'Pitch para Investidores e Demos', '📊', 'Pitch de 1 minuto, deck de 10 slides, demo envolvente, storytelling e perguntas difíceis de investidores.'],
+      ['cx-captacao', 'Captação de Recursos: Anjo, VC e Aceleradoras', '💸', 'Fontes de capital, bootstrap, investidores-anjo, fundos, aceleradoras, programas públicos e due diligence.'],
+      ['cx-valuation-startup', 'Valuation de Startups e Cap Table', '📈', 'Métodos de avaliação, diluição, rodadas, opções, vesting, cliff e simulação de cap table.'],
+      ['cx-business-model', 'Modelos de Negócio e Canvas', '🧩', 'Business Model Canvas, Lean Canvas, receitas recorrentes, plataformas, marketplaces e SaaS.'],
+      ['cx-growth-hacking', 'Growth Hacking e Loops de Crescimento', '🌀', 'North Star Metric, funis, experimentos de growth, loops virais, indicação e canais escaláveis.'],
+      ['cx-startup-vendas', 'Vendas para Fundadores (Founder-Led Sales)', '🤝', 'Primeiras conversas, qualificação, propostas, contratos, objeções e construção de processo comercial.'],
+      ['cx-gestao-startup', 'Gestão de Startups: Métricas e Rituais', '📋', 'OKRs, cadência de reuniões, dashboards, runway, contratações e comunicação transparente.'],
+      ['cx-inovacao-aberta', 'Inovação Aberta e Corporate Venture', '🏢', 'Desafios de inovação, parcerias com startups, CVC, P&D aberto e métricas de inovação corporativa.'],
+      ['cx-impacto-social', 'Negócios de Impacto Social e Ambiental', '🌱', 'Teoria da mudança, modelos de receita de impacto, certificações, métricas e captação de recursos.'],
+      ['cx-startup-legal', 'Jurídico para Startups: Contratos e Sociedade', '⚖️', 'Contrato social, acordo de sócios, vesting, PI, contratos com clientes, LGPD e compliance trabalhista.'],
+      ['cx-startup-tech', 'Tecnologia para Startups: Arquitetura e Escala', '☁️', 'Escolha de stack, nuvem, APIs, segurança, dívida técnica, CI/CD e decisões técnicas com recursos limitados.'],
+      ['cx-internacionalizacao', 'Internacionalização de Startups', '✈️', 'Escolha de mercado, localização, estrutura legal, precificação global, vendas internacionais e expansão.'],
+      ['cx-exit', 'Exit: Aquisições, M&A e IPO para Fundadores', '🏁', 'Preparação para venda, due diligence, negociação, earn-out, IPO e gestão do pós-exit.'],
+      ['cx-intraempreendedorismo', 'Intraempreendedorismo e Inovação Interna', '💡', 'Projetos internos, laboratórios de inovação, patrocínio executivo, experimentação e cultura empreendedora.']
+    ]
+  },
+  {
+    key: 'gastronomia', cat: 'Gastronomia & Turismo', tag: 'Gastronomia · 300 aulas',
+    mix: ['nutricao', 'marketing', 'negocios', 'financas', 'excel', 'harvard-marketing', 'harvard-accounting', 'agile', 'harvard-economics'],
+    topics: [
+      'Técnicas básicas de corte e preparo', 'Temperos, ervas e bases do sabor', 'Molhos-mãe e fundos', 'Carnes: pontos, cortes e cocção',
+      'Aves, peixes e frutos do mar', 'Massas frescas e risotos', 'Panificação: fermentação e fornadas', 'Confeitaria: cremes, massas e chocolates',
+      'Culinária brasileira por região', 'Cozinha italiana e mediterrânea', 'Cozinha asiática e técnicas de wok', 'Cozinha mexicana e latino-americana',
+      'Churrasco: cortes, fogo e ponto', 'Harmonização de vinhos e pratos', 'Cervejas: estilos e degustação', 'Cafés especiais: torra, moagem e extração',
+      'Cardápios e engenharia de menu', 'Ficha técnica e precificação de pratos', 'Boas práticas e segurança dos alimentos', 'Gestão de custos e desperdício',
+      'Atendimento e experiência gastronômica', 'Hotelaria: operação e governança', 'Planejamento de roteiros turísticos', 'Turismo de experiência e ecoturismo',
+      'Aproveitamento integral dos alimentos', 'Marketing para negócios de alimentação'
+    ],
+    courses: [
+      ['cx-cozinha-basica', 'Cozinha Básica: Técnicas e Fundamentos', '🍳', 'Cortes, métodos de cocção, fundos, molhos, temperos, organização da cozinha e primeiras receitas completas.'],
+      ['cx-confeitaria', 'Confeitaria e Panificação Artesanal', '🧁', 'Pães, fermentação natural, massas folhadas, bolos, recheios, chocolates e montagem de sobremesas.'],
+      ['cx-culinaria-brasileira', 'Culinária Brasileira Regional', '🇧🇷', 'Pratos do Norte, Nordeste, Sudeste, Sul e Centro-Oeste, ingredientes regionais, feijoada, moquecas e doces típicos.'],
+      ['cx-culinaria-internacional', 'Culinária Internacional: Itália, França, Ásia e México', '🍜', 'Técnicas e receitas clássicas da cozinha italiana, francesa, japonesa, chinesa, tailandesa e mexicana.'],
+      ['cx-churrasco', 'Churrasco e Grelhados: Técnicas Profissionais', '🥩', 'Cortes bovinos, suínos e aves, controle de fogo, salga, defumação, acompanhamentos e pontos de carne.'],
+      ['cx-enologia', 'Vinhos, Cervejas e Destilados: Degustação e Harmonização', '🍷', 'Uvas, regiões, vinificação, análise sensorial, estilos de cerveja, destilados e harmonização com pratos.'],
+      ['cx-barista', 'Cafés Especiais e Barismo', '☕', 'Do grão à xícara: origens, torra, moagem, métodos de extração, espresso, latte art e análise sensorial.'],
+      ['cx-nutricao-culinaria', 'Cozinha Saudável e Nutrição Aplicada', '🥗', 'Macronutrientes, porções, substituições, planejamento de refeições, dietas especiais e sabor sem culpa.'],
+      ['cx-gestao-restaurante', 'Gestão de Restaurantes, Bares e Cafeterias', '🍽️', 'CMV, custos, compras, estoque, equipe, atendimento, delivery, indicadores e experiência do cliente.'],
+      ['cx-chef-profissional', 'Chef Profissional: Planejamento de Cardápios e Cozinha', '👨‍🍳', 'Criação de cardápio, brigada, fichas técnicas, cronograma de produção, custos e liderança de cozinha.'],
+      ['cx-hospitalidade', 'Hotelaria e Hospitalidade', '🏨', 'Recepção, governança, reservas, revenue management, eventos, experiência do hóspede e gestão hoteleira.'],
+      ['cx-turismo', 'Turismo: Planejamento, Roteiros e Agências', '🧭', 'Destinos, roteiros, pacotes, reservas, fornecedores, legislação, precificação e agências de viagem.'],
+      ['cx-turismo-rural', 'Turismo Rural, Ecológico e de Experiência', '🌄', 'Turismo de base comunitária, agroturismo, trilhas, observação de fauna e experiências autênticas.'],
+      ['cx-eventos-gastronomicos', 'Eventos Gastronômicos e Festivais', '🎉', 'Planejamento de festivais, feiras, jantares temáticos, operação de estandes, atrações e orçamento.'],
+      ['cx-gastronomia-sustentavel', 'Gastronomia Sustentável e Aproveitamento Integral', '♻️', 'Uso integral dos alimentos, compostagem, produtores locais, desperdício zero e menus sazonais.'],
+      ['cx-mestre-salas', 'Cervejas e Cachaças Brasileiras: Estilos e Degustação', '🍺', 'História, estilos, produção artesanal, cachaça de alambique, análise sensorial e harmonização.']
+    ]
+  },
+  {
+    key: 'esportes', cat: 'Esportes & Performance', tag: 'Esportes · 300 aulas',
+    mix: ['freefire', 'esports', 'habitos', 'nutricao', 'psicologia', 'harvard-behavioral', 'hx-happiness', 'harvard-leadership', 'cx-psicologia-esportes', 'cx-fisiologia-esporte'],
+    topics: [
+      'Sistemas energéticos e bioenergética', 'Adaptações ao treinamento aeróbio', 'Força, hipertrofia e potência', 'Periodização e planejamento do treino',
+      'Aquecimento, mobilidade e alongamento', 'Técnica e biomecânica do movimento', 'Prevenção e reabilitação de lesões', 'Nutrição e hidratação no esporte',
+      'Sono e recuperação do atleta', 'Psicologia da performance e foco', 'Controle de ansiedade e rotina pré-competição', 'Treinamento de força na prática',
+      'Corrida: ritmo, zonas e provas', 'Natação: estilos e respiração', 'Futebol: sistemas táticos e transições', 'Basquete e vôlei: fundamentos coletivos',
+      'Artes marciais: disciplina e técnica', 'Yoga e consciência corporal', 'CrossFit e treino funcional', 'Ciclismo: pedalada, cadência e segurança',
+      'Esports: treino, estratégia e saúde', 'Gestão de clubes e eventos esportivos', 'Primeiros socorros no esporte', 'Metas, hábitos e consistência',
+      'Esportes de aventura e segurança', 'Carreira no esporte e marketing esportivo'
+    ],
+    courses: [
+      ['cx-fisiologia-esporte', 'Fisiologia do Exercício e Treinamento', '🏃', 'Bioenergética, sistemas cardiovascular e muscular, adaptações ao treino, VO2 máximo e limiares.'],
+      ['cx-musculacao', 'Musculação: Treino, Técnica e Periodização', '🏋️', 'Exercícios, execução segura, séries, repetições, sobrecarga progressiva, periodização e hipertrofia.'],
+      ['cx-corrida', 'Corrida de Rua: Do Iniciante à Maratona', '🏅', 'Planilhas, zonas de ritmo, técnica de corrida, fortalecimento, prevenção de lesões e provas de 5 km a 42 km.'],
+      ['cx-futebol', 'Futebol: Tática, Técnica e Preparação', '⚽', 'Fundamentos, posições, sistemas táticos, transições, bola parada, treinos e análise de jogos.'],
+      ['cx-basquete', 'Basquete: Fundamentos e Tática', '🏀', 'Drible, passe, arremesso, defesa, contra-ataque, sistemas ofensivos e treinos de equipe.'],
+      ['cx-volei', 'Voleibol: Técnica, Tática e Treinamento', '🏐', 'Saque, passe, levantamento, ataque, bloqueio, recepção, rodízio e sistemas táticos.'],
+      ['cx-natacao', 'Natação: Estilos, Respiração e Condicionamento', '🏊', 'Crawl, costas, peito e borboleta, respiração, flutuação, viradas e planilhas de treino.'],
+      ['cx-artes-marciais', 'Artes Marciais e Defesa Pessoal', '🥋', 'Judô, jiu-jitsu, boxe, muay thai, karatê, disciplina, quedas, golpes básicos e defesa pessoal.'],
+      ['cx-yoga', 'Yoga: Posturas, Respiração e Filosofia', '🧘', 'Asanas, pranayama, sequências, alinhamento, meditação e filosofia do yoga para o dia a dia.'],
+      ['cx-crossfit', 'CrossFit e Treinamento Funcional', '💪', 'Movimentos funcionais, WODs, halterofilismo, ginástica, escalonamento e segurança no treino.'],
+      ['cx-ciclismo', 'Ciclismo: Treinamento e Mecânica Básica', '🚴', 'Bike fit, pedalada, cadência, treinos por potência, manutenção, segurança no trânsito e provas.'],
+      ['cx-nutricao-esportiva', 'Nutrição Esportiva e Suplementação', '🥤', 'Necessidades calóricas, carboidratos, proteínas, hidratação, timing e suplementos baseados em evidências.'],
+      ['cx-prevencao-lesoes', 'Prevenção de Lesões, Mobilidade e Recuperação', '🩹', 'Fortalecimento preventivo, mobilidade, foam roller, sono, recuperação ativa e retorno seguro ao esporte.'],
+      ['cx-psicologia-esportiva', 'Psicologia do Esporte: Foco e Pressão', '🎯', 'Metas, visualização, rotinas, controle de ansiedade, foco, resiliência e competitividade saudável.'],
+      ['cx-esports-performance', 'Esports: Treinamento e Alta Performance em Jogos', '🎮', 'Rotina de treino, aim training, análise de VOD, trabalho em equipe, ergonomia e saúde do atleta de esports.'],
+      ['cx-gestao-esportiva', 'Gestão Esportiva, Clubes e Federações', '🏟️', 'Gestão de clubes, competições, marketing esportivo, patrocínio, base e políticas públicas de esporte.'],
+      ['cx-treinamento-forca', 'Força e Condicionamento Físico', '💪', 'Levantamento olímpico, agachamento, terra, supino, potência, velocidade e programas de condicionamento.'],
+      ['cx-esportes-radicais', 'Esportes Radicais e Aventura', '🪂', 'Escalada, surf, skate, trilhas, parapente, segurança, equipamentos e preparação física para aventura.']
+    ]
+  }
+];

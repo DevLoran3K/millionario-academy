@@ -1,0 +1,73 @@
+{
+  "name": "millionario-academy",
+  "version": "1.0.0",
+  "description": "Millionário Academy: aplicativo desktop de estudos com 695 cursos, 216.616 aulas, 72 matérias de Harvard, 21.687 videoaulas com player offline, biblioteca e tutor opcional. Criado por Mr Loran3k.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/test-core.js && node tests/test-university.js",
+    "dist": "electron-builder --win portable",
+    "dist:win": "electron-builder --win portable",
+    "dist:linux": "electron-builder --linux"
+  },
+  "author": {
+    "name": "Mr Loran3k",
+    "email": "375807905+DevLoran3K@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.millionario.academy",
+    "productName": "Millionário Academy",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "MillionarioAcademy-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "MillionarioAcademy-${version}.exe"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Education",
+      "maintainer": "Mr Loran3k <375807905+DevLoran3K@users.noreply.github.com>",
+      "synopsis": "Aplicativo desktop de estudos com 695 cursos e videoaulas offline",
+      "artifactName": "MillionarioAcademy-${version}.${ext}",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}
