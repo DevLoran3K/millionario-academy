@@ -245,7 +245,9 @@ function addXp(amount) {
   state.xp += amount;
   const after = getLevelInfo().level;
   if (after > before) {
-    window.millApp.notify('🎉 Subiu de nível!', `Parabéns! Você alcançou o nível ${after}.`);
+    try {
+      Promise.resolve(window.millApp.notify('🎉 Subiu de nível!', `Parabéns! Você alcançou o nível ${after}.`)).catch(() => {});
+    } catch (e) {}
     showToast(`⬆️ LEVEL UP! Nível ${after} alcançado!`);
   }
   renderSidebar();

@@ -2,6 +2,34 @@ const { app, BrowserWindow, ipcMain, Notification, Menu, shell } = require('elec
 const path = require('path');
 const fs = require('fs');
 
+// Se o app for iniciado por um terminal/script cuja saída padrão já foi fechada,
+// qualquer log (console.log/warn/error) falha com EPIPE. Sem este tratamento, o
+// Node derruba o processo principal com "Uncaught Exception: EPIPE: broken pipe".
+[process.stdout, process.stderr].forEach((stream) => {
+  if (stream && typeof stream.on === 'function') stream.on('error', () => {});
+});
+const _log = console.log.bind(console);
+const _warn = console.warn.bind(console);
+const _error = console.error.bind(console);
+console.log = (...args) => { try { _log(...args); } catch (e) {} };
+console.warn = (...args) => { try { _warn(...args); } catch (e) {} };
+console.error = (...args) => { try { _error(...args); } catch (e) {} };
+
+// Registra um handler de IPC que nunca rejeita. Se algo dentro dele falhar, o
+// erro é registrado em log e o renderer recebe um valor de fallback, em vez de
+// o Electron disparar "Error occurred in handler..." e derrubar o app.
+function handleIpc(channel, fn, fallback) {
+  ipcMain.handle(channel, async (event, ...args) => {
+    try {
+      return await fn(event, ...args);
+    } catch (e) {
+      console.error(`[ipc:${channel}] ${(e && e.stack) || e}`);
+      try { return typeof fallback === 'function' ? fallback(event, ...args) : fallback; }
+      catch (e2) { return null; }
+    }
+  });
+}
+
 let mainWindow = null;
 
 // Modo de verificação interna (MILL_OFFSCREEN=1): a janela existe e o app roda
@@ -66,17 +94,22 @@ ipcMain.on('window:maximize', () => {
 ipcMain.on('window:close', () => mainWindow && mainWindow.close());
 
 // ---------- IPC: notificações nativas ----------
-ipcMain.handle('notify', (event, { title, body }) => {
-  if (Notification.isSupported()) {
-    const n = new Notification({ title, body, silent: false });
-    n.show();
-    return true;
+handleIpc('notify', (event, payload) => {
+  try {
+    const { title, body } = payload || {};
+    if (Notification.isSupported()) {
+      const n = new Notification({ title: String(title || ''), body: String(body || ''), silent: false });
+      n.show();
+      return true;
+    }
+  } catch (e) {
+    console.error('[notify] ' + ((e && e.message) || e));
   }
   return false;
-});
+}, false);
 
 // ---------- IPC: abrir links externos (videoaulas YouTube etc) ----------
-ipcMain.handle('open-external', async (event, url) => {
+handleIpc('open-external', async (event, url) => {
   try {
     // só http/https — nunca file:// ou protocolo arbitrário
     if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
@@ -85,26 +118,27 @@ ipcMain.handle('open-external', async (event, url) => {
     }
   } catch (e) {}
   return false;
-});
+}, false);
 
 // ---------- IPC: persistência de progresso ----------
-ipcMain.handle('store:load', (event, key) => {
+handleIpc('store:load', (event, key) => {
   try {
     ensureDataDir();
-    const file = path.join(DATA_DIR, `${key}.json`);
+    const file = path.join(DATA_DIR, `${String(key || 'progress')}.json`);
     if (!fs.existsSync(file)) return null;
     return JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch (e) { return null; }
-});
+}, null);
 
-ipcMain.handle('store:save', (event, { key, value }) => {
+handleIpc('store:save', (event, payload) => {
   try {
+    const { key, value } = payload || {};
     ensureDataDir();
-    const file = path.join(DATA_DIR, `${key}.json`);
+    const file = path.join(DATA_DIR, `${String(key || 'progress')}.json`);
     fs.writeFileSync(file, JSON.stringify(value), 'utf8');
     return true;
   } catch (e) { return false; }
-});
+}, false);
 
 // ============================================================
 // TUTOR IA REAL — proxy OpenAI-compatible no processo principal
@@ -215,12 +249,17 @@ function aiNetworkError(e) {
   return 'Não foi possível conectar ao provedor de IA. Verifique sua internet, a URL base e se o serviço local (ex.: Ollama) está rodando. (' + msg.slice(0, 120) + ')';
 }
 
-ipcMain.handle('ai:get-config', () => {
-  try { return aiPublicConfig(); }
-  catch (e) { return { provider: 'openai', providerName: 'OpenAI', baseUrl: AI_DEFAULTS.baseUrl, model: AI_DEFAULTS.model, temperature: 0.6, hasKey: false, keyMasked: '', keySource: 'none', envVar: 'OPENAI_API_KEY', requiresKey: true, providers: [] }; }
-});
+const AI_FALLBACK_CONFIG = {
+  provider: 'openai', providerName: 'OpenAI', baseUrl: AI_DEFAULTS.baseUrl, model: AI_DEFAULTS.model,
+  temperature: 0.6, hasKey: false, keyMasked: '', keySource: 'none', envVar: 'OPENAI_API_KEY', requiresKey: true, providers: []
+};
 
-ipcMain.handle('ai:set-config', (event, payload) => {
+handleIpc('ai:get-config', () => {
+  try { return aiPublicConfig(); }
+  catch (e) { return AI_FALLBACK_CONFIG; }
+}, () => AI_FALLBACK_CONFIG);
+
+handleIpc('ai:set-config', (event, payload) => {
   try {
     const p = payload && typeof payload === 'object' ? payload : {};
     const cfg = readAiConfig();
@@ -241,9 +280,9 @@ ipcMain.handle('ai:set-config', (event, payload) => {
     const saved = writeAiConfig(cfg);
     return Object.assign(aiPublicConfig(), { saved });
   } catch (e) { return Object.assign(aiPublicConfig(), { saved: false, error: e.message }); }
-});
+}, () => Object.assign({}, AI_FALLBACK_CONFIG, { saved: false }));
 
-ipcMain.handle('ai:test', async () => {
+handleIpc('ai:test', async () => {
   const cfg = readAiConfig();
   const resolved = aiResolveKey(cfg);
   const local = aiIsLocal(cfg.baseUrl, cfg.provider);
@@ -275,9 +314,9 @@ ipcMain.handle('ai:test', async () => {
     if (e && e.name === 'AbortError') return { ok: false, error: 'Tempo esgotado (30s) ao conectar ao provedor.', latency: Date.now() - t0 };
     return { ok: false, error: aiNetworkError(e), latency: Date.now() - t0 };
   } finally { clearTimeout(timer); }
-});
+}, () => ({ ok: false, error: 'Não foi possível testar a conexão agora. Tente novamente.' }));
 
-ipcMain.handle('ai:chat', async (event, payload) => {
+handleIpc('ai:chat', async (event, payload) => {
   const p = payload && typeof payload === 'object' ? payload : {};
   const id = typeof p.id === 'string' ? p.id.slice(0, 80) : '';
   const send = (type, extra) => {
@@ -382,13 +421,13 @@ ipcMain.handle('ai:chat', async (event, payload) => {
     clearTimeout(timer);
     AI_ABORTS.delete(id);
   }
-});
+}, () => ({ ok: false, error: 'Não foi possível falar com o provedor de IA agora. Tente novamente.' }));
 
-ipcMain.handle('ai:abort', (event, id) => {
+handleIpc('ai:abort', (event, id) => {
   const ctrl = AI_ABORTS.get(String(id || ''));
   if (ctrl) { try { ctrl.abort(); } catch (e) {} return true; }
   return false;
-});
+}, false);
 
 // Uma única instância do app: abrir o atalho de novo foca a janela existente
 // em vez de criar outra janela/processo (evita janelas duplicadas e cliques "mortos").
