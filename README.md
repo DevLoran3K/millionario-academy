@@ -4,8 +4,6 @@ Aplicativo desktop de estudos criado por **Mr Loran3k**. Reúne 695 cursos, 216.
 
 Cursos, aulas, videoaulas, provas, exercícios e biblioteca ficam dentro do próprio aplicativo e funcionam sem internet. A rede só é usada pelo tutor, quando você decide configurar um provedor.
 
-![Dashboard do Millionário Academy](docs/screenshots/01-dashboard.png)
-
 ## O que tem dentro
 
 - **695 cursos** e **216.616 aulas**, incluindo 72 matérias de Harvard (30 próprias e 42 do catálogo), cursos técnicos, profissionais, FBI e investigação, segurança, Termux/Android, OSINT, Medicina, Direito, Idiomas e muito mais.
@@ -15,12 +13,6 @@ Cursos, aulas, videoaulas, provas, exercícios e biblioteca ficam dentro do pró
 - **Estilo de aula de professor:** cada aula tem objetivos de aprendizagem, nota do professor, quadro, exemplos trabalhados, síntese e checklist de domínio.
 - **Progresso salvo no computador:** XP, níveis, sequência de estudos, aulas concluídas, exercícios, provas e anotações.
 - **Tutor opcional com IA:** conecte sua própria chave (OpenAI, Groq, OpenRouter, Google Gemini, Ollama local ou qualquer endpoint compatível). Sem chave, o aplicativo funciona normalmente.
-
-| Cursos | Videoaula |
-| --- | --- |
-| ![Cursos de Harvard](docs/screenshots/02-cursos-harvard.png) | ![Player de videoaula](docs/screenshots/04-videoaula.png) |
-| **Detalhe do curso (CS50x)** | **Matemática pura (Math 55a)** |
-| ![Detalhe do CS50x](docs/screenshots/03-curso-cs50x.png) | ![Detalhe do Math 55a](docs/screenshots/05-matematica-harvard.png) |
 
 ## Baixar e instalar
 
@@ -91,7 +83,6 @@ renderer/               interface do aplicativo (HTML, CSS e JavaScript)
 scripts/                geradores dos dados do catálogo, de Harvard e da universidade
 tests/                  testes de integridade e de lógica
 build/                  ícones do aplicativo
-docs/screenshots/       capturas de tela usadas neste README
 .github/workflows/      testes e builds automáticos para Windows e Linux
 ```
 
